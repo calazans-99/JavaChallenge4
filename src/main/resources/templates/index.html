@@ -10,6 +10,7 @@
     <h1 class="mb-4 fw-bold">Dashboard</h1>
 
     <div class="row g-4">
+        <!-- Card: Motos -->
         <div class="col-md-4">
             <div class="card shadow h-100">
                 <div class="card-body">
@@ -20,6 +21,7 @@
             </div>
         </div>
 
+        <!-- Card: Sensores -->
         <div class="col-md-4">
             <div class="card shadow h-100">
                 <div class="card-body">
@@ -30,6 +32,7 @@
             </div>
         </div>
 
+        <!-- Card: Pátios -->
         <div class="col-md-4">
             <div class="card shadow h-100">
                 <div class="card-body">
@@ -40,6 +43,7 @@
             </div>
         </div>
 
+        <!-- Card: Status da Moto -->
         <div class="col-md-4">
             <div class="card shadow h-100">
                 <div class="card-body">
@@ -50,12 +54,26 @@
             </div>
         </div>
 
+        <!-- Card: Usuários -->
         <div class="col-md-4">
             <div class="card shadow h-100">
                 <div class="card-body">
                     <h5 class="card-title">Usuários</h5>
                     <p class="card-text">Administrar acessos e funções.</p>
                     <a class="btn btn-primary" th:href="@{/usuarios}">Abrir</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card: OpenAI -->
+        <div class="col-md-4">
+            <div class="card shadow h-100">
+                <div class="card-body">
+                    <h5 class="card-title">OpenAI</h5>
+                    <p class="card-text">Converse com o modelo GPT integrado ao sistema.</p>
+                    <a class="btn btn-primary" th:href="@{/ai}">
+                        <i class="bi bi-chat-dots"></i> Abrir
+                    </a>
                 </div>
             </div>
         </div>

@@ -15,14 +15,14 @@
     <artifactId>universidade_fiap</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>universidade_fiap</name>
-    <description>Projeto Challenge 3</description>
+    <description>Projeto Challenge 3 com Spring AI</description>
 
     <properties>
         <java.version>17</java.version>
-        <!-- profile ativo por padrão -->
         <active.spring.profile>h2</active.spring.profile>
         <springdoc.version>2.6.0</springdoc.version>
         <flyway.version>10.17.0</flyway.version>
+        <spring-ai.version>1.0.3</spring-ai.version>
     </properties>
 
     <dependencies>
@@ -52,7 +52,7 @@
             <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
 
-        <!-- Flyway (núcleo) -->
+        <!-- Flyway -->
         <dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-core</artifactId>
@@ -72,14 +72,12 @@
             <version>${springdoc.version}</version>
         </dependency>
 
-        <!-- Lombok -->
+        <!-- Lombok / Devtools -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <optional>true</optional>
         </dependency>
-
-        <!-- Devtools (somente em dev) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-devtools</artifactId>
@@ -98,6 +96,13 @@
             <artifactId>spring-security-test</artifactId>
             <scope>test</scope>
         </dependency>
+
+        <!-- ================= SPRING AI (artefato atual 1.0.x) ================= -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-model-openai</artifactId>
+            <version>${spring-ai.version}</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -106,11 +111,9 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
-                    <!-- Aciona o profile do Spring no goal run -->
                     <profiles>${active.spring.profile}</profiles>
                 </configuration>
             </plugin>
-
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
@@ -120,15 +123,11 @@
     </build>
 
     <profiles>
-        <!-- ================= H2 local (padrão) ================= -->
+        <!-- H2 local (padrão) -->
         <profile>
             <id>h2</id>
-            <activation>
-                <activeByDefault>true</activeByDefault>
-            </activation>
-            <properties>
-                <active.spring.profile>h2</active.spring.profile>
-            </properties>
+            <activation><activeByDefault>true</activeByDefault></activation>
+            <properties><active.spring.profile>h2</active.spring.profile></properties>
             <dependencies>
                 <dependency>
                     <groupId>com.h2database</groupId>
@@ -138,21 +137,16 @@
             </dependencies>
         </profile>
 
-        <!-- ================= SQL Server (Azure SQL) ================= -->
+        <!-- SQL Server -->
         <profile>
             <id>sqlserver</id>
-            <properties>
-                <!-- ativa o application-sqlserver.properties -->
-                <active.spring.profile>sqlserver</active.spring.profile>
-            </properties>
+            <properties><active.spring.profile>sqlserver</active.spring.profile></properties>
             <dependencies>
-                <!-- Driver do SQL Server -->
                 <dependency>
                     <groupId>com.microsoft.sqlserver</groupId>
                     <artifactId>mssql-jdbc</artifactId>
                     <scope>runtime</scope>
                 </dependency>
-                <!-- Flyway para SQL Server -->
                 <dependency>
                     <groupId>org.flywaydb</groupId>
                     <artifactId>flyway-sqlserver</artifactId>
@@ -161,12 +155,11 @@
                 </dependency>
             </dependencies>
         </profile>
-        <!-- ================= MySQL (Docker Desktop / ACR+ACI) ================= -->
+
+        <!-- MySQL -->
         <profile>
             <id>mysql</id>
-            <properties>
-                <active.spring.profile>mysql</active.spring.profile>
-            </properties>
+            <properties><active.spring.profile>mysql</active.spring.profile></properties>
             <dependencies>
                 <dependency>
                     <groupId>com.mysql</groupId>
